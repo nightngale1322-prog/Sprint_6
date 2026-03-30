@@ -2,13 +2,12 @@ from selenium.webdriver.common.by import By
 import random
 import pytest
 import allure
+from urls import TestURL
 from pages.base_page import BasePage
 from locators.order_page_locators import OrderPageLocators
 
 class OrderPageSamokat(BasePage):
-    @allure.step ('Переход на сайт')
-    def check_open_website(self):
-        self.go_to_url('https://qa-scooter.praktikum-services.ru')
+        
     @allure.step('Переход на форму заказа')
     def check_order_from_header(self):
         self.click_to_element(OrderPageLocators.ORDER_BUTTON_HEADER)
@@ -50,7 +49,7 @@ class OrderPageSamokat(BasePage):
     @allure.step('Клик на лого Яндекса')
     def check_click_to_yandex_logo(self):
         self.click_to_element(OrderPageLocators.YANDEX_LOGO)
-        self.driver.switch_to.window(self.driver.window_handles[-1])
+        
 
     @allure.step('Клик на лого Самоката')
     def check_click_to_samokat_logo(self):

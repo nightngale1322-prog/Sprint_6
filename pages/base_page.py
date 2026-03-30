@@ -45,9 +45,6 @@ class BasePage:
     def get_text_from_element(self,locator):
         return self.find_element_with_wait(locator).text
     
-    def driver_wait(self):
-       initial_handles_count = len(self.driver.window_handles)
-       self.driver.wait.until(expected_conditions.number_of_windows_to_be(initial_handles_count + 1))
         
     
     def switch_to_different_window(self,locator):
